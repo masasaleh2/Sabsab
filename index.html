@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صبصب - هدية من مسموس</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- خطوط عربية احترافية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة أيقونات احترافية -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    <!-- مكتبة للرسوم المتحركة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            /* الوضع النهاري (ألوان احترافية وأنيقة) */
+            --primary-yellow: #FFC145;
+            --primary-yellow-light: #FFE4A0;
+            --primary-yellow-dark: #FFB01F;
+            --light-gray: #F5F7FA;
+            --medium-gray: #E4E7EB;
+            --dark-gray: #6B7280;
+            --text-dark: #1F2937;
+            --text-light: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --border-radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .dark-theme {
+            /* الوضع الليلي (ألوان أنيقة وجذابة) */
+            --primary-yellow: #FF9A3D;
+            --primary-yellow-light: #FFB870;
+            --primary-yellow-dark: #FF7A00;
+            --light-gray: #1A1D28;
+            --medium-gray: #252A3A;
+            --dark-gray: #3A4152;
+            --text-dark: #F3F4F6;
+            --text-light: #E5E7EB;
+            --card-bg: #252A3A;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Almarai', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            transition: var(--transition);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--medium-gray);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-yellow);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-yellow-dark);
+        }
+
+        /* زر الإعدادات */
+        .settings-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-yellow-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+            border: none;
+            color: var(--text-dark);
+            font-size: 24px;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(30deg) scale(1.1);
+            box-shadow: 0 0 25px rgba(255, 154, 61, 0.4);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 90px;
+            left: 25px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-heavy);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            width: 200px;
+            border: 2px solid var(--primary-yellow);
+        }
+
+        .theme-toggle.show {
+            display: flex;
+            animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .theme-option {
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .theme-option:hover {
+            background: var(--medium-gray);
+        }
+
+        .theme-option.active {
+            background: linear-gradient(135deg, var(--primary-yellow-light), var(--primary-yellow));
+            color: var(--text-dark);
+            font-weight: 700;
+            border-color: var(--primary-yellow-dark);
+        }
+
+        .theme-icon {
+            font-size: 22px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px) scale(0.95); opacity: 0; }
+            to { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        /* شاشة الدخول */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--primary-yellow-dark) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .password-container {
+            background-color: var(--card-bg);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 3px solid var(--primary-yellow);
+        }
+
+        .password-container h2 {
+            color: var(--primary-yellow-dark);
+            margin-bottom: 20px;
+            font-size: 34px;
+            font-weight: 800;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 20px 25px;
+            border: 3px solid var(--primary-yellow);
+            border-radius: 16px;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            background: var(--light-gray);
+            color: var(--text-dark);
+            transition: var(--transition);
+            font-family: 'Almarai', sans-serif;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary-yellow-dark);
+            box-shadow: 0 0 0 3px rgba(255, 192, 69, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-yellow-dark));
+            color: var(--text-dark);
+            border: none;
+            padding: 18px 45px;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(255, 154, 61, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px) scale(1.01);
+        }
+
+        .error-message {
+            color: #FF5252;
+            margin-top: 18px;
+            font-size: 16px;
+            display: none;
+            font-weight: 600;
+        }
+
+        /* شاشة التحميل - قلب أبيض صغير */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--primary-yellow-dark) 100%);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+        }
+
+        .heart-loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            animation: heartBeat 1.5s infinite ease-in-out;
+        }
+
+        .heart-loader:before,
+        .heart-loader:after {
+            content: "";
+            position: absolute;
+            left: 40px;
+            top: 0;
+            width: 40px;
+            height: 65px;
+            background: white;
+            border-radius: 40px 40px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        .heart-loader:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .loading-text {
+            margin-top: 35px;
+            font-size: 24px;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        /* الصفحة الرئيسية */
+        #main-content {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* الهيدر */
+        .header {
+            text-align: center;
+            padding: 40px 0 50px;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .logo-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--primary-yellow);
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.04);
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .site-title {
+            font-size: 72px;
+            color: var(--primary-yellow-dark);
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .title-underline {
+            width: 180px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-yellow-dark));
+            border-radius: 3px;
+            margin-bottom: 25px;
+        }
+
+        /* شاشة السؤال */
+        #question-screen {
+            background-color: var(--card-bg);
+            padding: 60px 40px;
+            border-radius: var(--border-radius);
+            max-width: 850px;
+            margin: 40px auto;
+            text-align: center;
+            box-shadow: var(--shadow-heavy);
+            border: 3px solid var(--primary-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-text {
+            font-size: 42px;
+            color: var(--primary-yellow-dark);
+            margin-bottom: 50px;
+            font-weight: 800;
+            line-height: 1.4;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .options-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 130px;
+        }
+
+        .option-btn {
+            padding: 22px 60px;
+            font-size: 28px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: var(--shadow-heavy);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            z-index: 20;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-6px) scale(1.06);
+            box-shadow: 0 16px 35px rgba(76, 175, 80, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #F44336, #C62828);
+            color: white;
+            position: relative;
+            z-index: 15;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* منطقة هروب زر "لا" - بعيدة عن زر "نعم" */
+        .no-btn-escape-zone {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* شاشة المشاعر */
+        #emotions-screen {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            color: var(--primary-yellow-dark);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 900;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 130px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-yellow-dark));
+            margin: 18px auto;
+            border-radius: 3px;
+        }
+
+        .emotions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .emotion-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emotion-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-yellow-dark));
+        }
+
+        .emotion-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-yellow);
+        }
+
+        .emotion-image {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-yellow);
+            margin: 0 auto 22px;
+            display: block;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+        }
+
+        .emotion-card:hover .emotion-image {
+            transform: scale(1.04);
+        }
+
+        .emotion-title {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        /* صفحة المشاعر التفصيلية */
+        .emotion-detail-screen {
+            display: none;
+            padding: 50px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .emotion-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .emotion-header-title {
+            font-size: 42px;
+            color: var(--primary-yellow-dark);
+            margin-bottom: 20px;
+            font-weight: 900;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            line-height: 1.3;
+        }
+
+        .emotion-content {
+            background-color: var(--card-bg);
+            padding: 50px 45px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            font-size: 20px;
+            line-height: 1.85;
+            text-align: justify;
+            position: relative;
+            border: 3px solid var(--primary-yellow);
+            font-family: 'Almarai', sans-serif;
+        }
+
+        /* تحسين عرض النص */
+        .emotion-content p {
+            margin-bottom: 28px;
+            text-align: justify;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .emotion-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* تنسيق الصور داخل صفحات المشاعر */
+        .emotion-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 22px;
+            margin: 35px 0;
+        }
+
+        .emotion-gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+        }
+
+        .emotion-gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .single-image {
+            width: 100%;
+            max-width: 380px;
+            margin: 35px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .single-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 18px;
+            background: var(--medium-gray);
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary-yellow-dark);
+            position: relative;
+            padding-top: 22px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .signature:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-yellow), var(--primary-yellow-dark));
+        }
+
+        .back-btn {
+            display: block;
+            margin: 50px auto 0;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-yellow-dark));
+            color: var(--text-dark);
+            border: none;
+            border-radius: 18px;
+            font-size: 22px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-heavy);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 16px 35px rgba(255, 154, 61, 0.3);
+        }
+
+        /* صفحة موجز عن صبصب (صفحة كاملة) - معدلة */
+        .about-fullscreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light-gray);
+            z-index: 9990;
+            overflow-y: auto;
+            padding: 30px 20px;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .about-close {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary-yellow), var(--primary-yellow-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9992;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition);
+            border: none;
+            color: var(--text-dark);
+            font-size: 26px;
+        }
+
+        .about-close:hover {
+            transform: rotate(90deg) scale(1.08);
+            box-shadow: 0 0 25px rgba(255, 154, 61, 0.5);
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 90px auto 50px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 50px 45px;
+            box-shadow: var(--shadow-heavy);
+            border: 3px solid var(--primary-yellow);
+            position: relative;
+        }
+
+        .about-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--primary-yellow);
+            margin: 0 auto 35px;
+            display: block;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .about-title {
+            text-align: center;
+            font-size: 44px;
+            color: var(--primary-yellow-dark);
+            margin-bottom: 12px;
+            font-weight: 900;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .about-subtitle {
+            text-align: center;
+            font-size: 22px;
+            color: var(--dark-gray);
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 35px;
+            margin-top: 35px;
+        }
+
+        .detail-section {
+            background: var(--medium-gray);
+            padding: 30px 28px;
+            border-radius: 18px;
+            border-right: 6px solid var(--primary-yellow);
+            transition: var(--transition);
+        }
+
+        .detail-section:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .detail-section h3 {
+            color: var(--primary-yellow-dark);
+            margin-bottom: 22px;
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .detail-section li {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--primary-yellow-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 17px;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .detail-section li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            color: var(--primary-yellow-dark);
+            font-size: 20px;
+            width: 38px;
+            height: 38px;
+            background: var(--primary-yellow-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* التذييل */
+        .footer {
+            text-align: center;
+            padding: 50px 0 35px;
+            margin-top: 80px;
+            color: var(--dark-gray);
+            font-size: 19px;
+            border-top: 3px solid var(--primary-yellow);
+            position: relative;
+        }
+
+        .gift-note {
+            background: linear-gradient(135deg, var(--primary-yellow-light), var(--primary-yellow));
+            padding: 35px 45px;
+            border-radius: 22px;
+            display: inline-block;
+            margin-top: 25px;
+            font-weight: 800;
+            font-size: 24px;
+            box-shadow: var(--shadow-heavy);
+            border: 3px solid var(--primary-yellow-dark);
+            color: var(--text-dark);
+            max-width: 850px;
+            line-height: 1.65;
+            font-family: 'Almarai', sans-serif;
+        }
+
+        .footer-message {
+            font-size: 22px;
+            margin-top: 35px;
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .instagram-link-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #E1306C, #C13584);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+        }
+
+        .instagram-link:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(225, 48, 108, 0.35);
+        }
+
+        .heart-icon {
+            font-size: 22px;
+        }
+
+        /* تأثيرات الحركة */
+        @keyframes heartBeat {
+            0% { transform: scale(0.95); }
+            5% { transform: scale(1.05); }
+            10% { transform: scale(0.95); }
+            15% { transform: scale(1); }
+            50% { transform: scale(1); }
+            100% { transform: scale(0.95); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            .site-title {
+                font-size: 64px;
+            }
+            
+            .emotions-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .about-details {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .site-title {
+                font-size: 54px;
+            }
+            
+            .question-text {
+                font-size: 38px;
+            }
+            
+            .option-btn {
+                padding: 20px 45px;
+                font-size: 26px;
+            }
+            
+            .about-content {
+                padding: 45px 35px;
+            }
+            
+            .about-title {
+                font-size: 40px;
+            }
+            
+            .emotion-content {
+                font-size: 19px;
+                padding: 45px 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 46px;
+            }
+            
+            .logo-img {
+                width: 170px;
+                height: 170px;
+            }
+            
+            .question-text {
+                font-size: 34px;
+            }
+            
+            .options-container {
+                flex-direction: row;
+                align-items: center;
+                gap: 25px;
+            }
+            
+            .option-btn {
+                width: auto;
+                max-width: 320px;
+                font-size: 24px;
+                padding: 18px 35px;
+            }
+            
+            .emotions-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .about-content {
+                padding: 35px 25px;
+                margin: 70px auto 35px;
+            }
+            
+            .about-image {
+                width: 190px;
+                height: 190px;
+            }
+            
+            .about-title {
+                font-size: 36px;
+            }
+            
+            .settings-btn {
+                top: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+            
+            .theme-toggle {
+                top: 70px;
+                left: 15px;
+                width: 180px;
+            }
+            
+            .about-close {
+                top: 18px;
+                right: 18px;
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+            
+            .emotion-content {
+                padding: 35px 25px;
+                font-size: 18px;
+                line-height: 1.8;
+            }
+            
+            .emotion-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .site-title {
+                font-size: 40px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .question-text {
+                font-size: 30px;
+            }
+            
+            .options-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .option-btn {
+                width: 100%;
+                max-width: 100%;
+                font-size: 22px;
+                padding: 16px 30px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .emotion-content {
+                padding: 30px 20px;
+                font-size: 17px;
+                line-height: 1.75;
+            }
+            
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .gift-note {
+                font-size: 21px;
+                padding: 25px;
+            }
+            
+            .password-container {
+                padding: 35px 25px;
+            }
+            
+            .password-container h2 {
+                font-size: 30px;
+            }
+            
+            .emotion-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .emotion-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-message {
+                font-size: 20px;
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .emotion-content {
+                padding: 25px 18px;
+                font-size: 16px;
+            }
+            
+            .emotion-header-title {
+                font-size: 34px;
+            }
+            
+            .about-content {
+                padding: 25px 20px;
+            }
+            
+            .question-text {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر الإعدادات -->
+    <button class="settings-btn" id="settings-btn">
+        <i class="ri-palette-line"></i>
+    </button>
+    
+    <!-- خيارات الثيم -->
+    <div class="theme-toggle" id="theme-toggle">
+        <div class="theme-option active" data-theme="light">
+            <i class="ri-sun-line theme-icon"></i>
+            <span>الوضع النهاري</span>
+        </div>
+        <div class="theme-option" data-theme="dark">
+            <i class="ri-moon-line theme-icon"></i>
+            <span>الوضع الليلي</span>
+        </div>
+    </div>
+    
+    <!-- شاشة الدخول -->
+    <div id="login-screen">
+        <div class="password-container animate__animated animate__fadeIn">
+            <h2>مرحبًا بك في عالم صبصب</h2>
+            <p style="font-size: 18px; color: var(--dark-gray); margin-bottom: 30px;">♡</p>
+            <input type="password" id="password" class="password-input" placeholder="أدخل كلمة المرور">
+            <button id="submit-password" class="submit-btn">
+                <i class="ri-login-circle-line" style="margin-left: 12px;"></i> دخول
+            </button>
+            <p id="error-message" class="error-message">كلمة المرور غير صحيحة. حاولي مرة أخرى!</p>
+        </div>
+    </div>
+    
+    <!-- شاشة التحميل -->
+    <div id="loading-screen">
+        <div class="heart-loader"></div>
+        <div class="loading-text">جاري تحميل عالم صبصب...</div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+        <!-- الهيدر -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/fVj3rg5d/image.jpg" alt="شعار صبصب" class="logo-img">
+                <div class="title-container">
+                    <h1 class="site-title">صبصب</h1>
+                    <div class="title-underline"></div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- شاشة السؤال -->
+        <section id="question-screen">
+            <h2 class="question-text">هل صبصب حلوة؟</h2>
+            <div class="options-container">
+                <!-- منطقة هروب زر "لا" -->
+                <div class="no-btn-escape-zone"></div>
+                
+                <button id="yes-btn" class="option-btn yes-btn">
+                    <i class="ri-check-double-line"></i> نعم
+                </button>
+                <button id="no-btn" class="option-btn no-btn">
+                    <i class="ri-close-line"></i> لا
+                </button>
+            </div>
+        </section>
+        
+        <!-- شاشة المشاعر -->
+        <section id="emotions-screen">
+            <h2 class="section-title">رسائل من مسموس لو شعورك سيء اليوم 😔</h2>
+            <div class="emotions-container">
+                <!-- بطاقة موجز عن صبصب (الأولى) -->
+                <div class="emotion-card" id="about-btn">
+                    <img src="https://i.ibb.co/MkbfMNQF/image.jpg" alt="موجز عن صبصب" class="emotion-image">
+                    <h3 class="emotion-title">موجز عن صبصب</h3>
+                </div>
+                
+                <!-- بطاقة الشعور الأول -->
+                <div class="emotion-card" data-emotion="face">
+                    <img src="https://i.ibb.co/KpKP0RSS/cffb4fbc8285ba231e5159e7244b3c75.jpg" alt="حاسة شكلك مش حلو اليوم" class="emotion-image">
+                    <h3 class="emotion-title">حاسة شكلك مش حلو اليوم </h3>
+                </div>
+                
+                <!-- بطاقة الشعور الثاني -->
+                <div class="emotion-card" data-emotion="sad">
+                    <img src="https://i.ibb.co/wrNRg888/ce947f885ac7da448fd9b4ab15eb7c02.jpg" alt="حاسة انك حزينة" class="emotion-image">
+                    <h3 class="emotion-title">حاسة انك حزينة</h3>
+                </div>
+                
+                <!-- بطاقة الشعور الثالث -->
+                <div class="emotion-card" data-emotion="alone">
+                    <img src="https://i.ibb.co/fdhscS5F/970cd0413f3f24bcd1e7557004f857c6.jpg" alt="حاسة انك وحيدة" class="emotion-image">
+                    <h3 class="emotion-title">حاسة انك وحيدة</h3>
+                </div>
+                
+                <!-- بطاقة الشعور الرابع -->
+                <div class="emotion-card" data-emotion="not-enough">
+                    <img src="https://i.ibb.co/wrWdCQzJ/9fa77786193ca44d9011aca119f0ca52.jpg" alt="حاسة انك مش كافية" class="emotion-image">
+                    <h3 class="emotion-title">حاسة انك مش كافية</h3>
+                </div>
+            </div>
+        </section>
+        
+        <!-- صفحات المشاعر التفصيلية -->
+        
+        <!-- صفحة الشعور الأول -->
+        <section id="face-detail" class="emotion-detail-screen">
+            <div class="emotion-header">
+                <h2 class="emotion-header-title">لو حاسة انو شكلك مش حلو اليوم</h2>
+            </div>
+            <div class="emotion-content">
+                <p>انكتمي ...عنجد<br>
+                بحياتي ما شفت حد وجهه مريح متلك ، كأنه ليلة صيفية هادية مع ريحة ورد عند البحر<br>
+                وجهك بيشبه الايام السعيدة بحياة كل حد بتطلع عليه<br>
+                ابتسامتك بتشبه كل اللحظات الحلوة بحياة الناظر<br>
+                يمكن انتِ ما قدرتي تشوفي جمالك<br>
+                بس هو حقيقي وموجود شو ما انكرتيه<br>
+                لو وجهك مش على ذوقك فهو على ذوقي انا<br>
+                ولو حاسة انك ما رح تنحبي عشان شكلك ف بدي احكيلك انو جمالك ملفت اصلا من اول لقاء ونظرتك وضحكتك وغمازاتك<br>
+                وعيونك!<br>
+                عيونك لازم تلبسيلهم نضارات ...مش عشان انتي تشوفي منيح ..بس عشان لو الناظر شاف عيونك منيح ما رح يبعد عيونه<br>
+                عيونك احلى عيون شفتهم بحياتي ...ابرأ عيون...اكتر عيون جذابة بالعالم..وشخصيتك؟<br>
+                التركيبة كلها ممكن تخليكِ مفضلة على قلب شخص قرر ما يحب حدا بعد اليوم<br>
+                ممكن تخلي شخص قرر يسافر بعيد يضل بالبلد عشانك...ممكن تخلي شخص أمّي يتعلم يكتب عشان يكتب فيكِ شعر ..<br>
+                وممكن تخلي شخص متلي كان مقرر ما يحكي مع حد بالجامعة يعمل موقع متل هاد<br>
+                لأنك انتِ بس ...بدون اي جهد منك وبدون ميكب كمان متخيلة</p>
+                
+                <div class="emotion-gallery">
+                    <div class="emotion-gallery-item">
+                        <img src="https://i.ibb.co/Tqn17qdR/ce5f3ba3b39a58630ab8917041ac7887.jpg" alt="صورة 1" class="gallery-img">
+                    </div>
+                    <div class="emotion-gallery-item">
+                        <img src="https://i.ibb.co/HL1gMbSx/e2333bed206b2244f10b973d0b7917b5.jpg" alt="صورة 2" class="gallery-img">
+                    </div>
+                    <div class="emotion-gallery-item">
+                        <img src="https://i.ibb.co/dJjGYrts/914a1e0964f1c113fc97f143e7aa7336.jpg" alt="صورة 3" class="gallery-img">
+                    </div>
+                </div>
+                
+                <div class="single-image">
+                    <img src="https://i.ibb.co/PskRjf5q/0c46a9d93c872a313944323c0f22769b.jpg" alt="احد الضحايا">
+                    <div class="image-caption">احد الضحايا الي شافوا عيون صبصب بدون نضارة</div>
+                </div>
+                
+                <div class="signature">بحبك وبتمنى اعطيكِ عيوني تشوفي فيهم حالك ♡</div>
+            </div>
+            <button class="back-btn">
+                <i class="ri-arrow-left-line" style="margin-left: 12px;"></i> العودة
+            </button>
+        </section>
+        
+        <!-- صفحة الشعور الثاني -->
+        <section id="sad-detail" class="emotion-detail-screen">
+            <div class="emotion-header">
+                <h2 class="emotion-header-title">لو حاسة انك حزينة</h2>
+            </div>
+            <div class="emotion-content">
+                <p>مرات بتمر عالواحد ايام عنجد بحزن فيها ...على غياب حدا ...على حاله...على موقف صار. ..او غيره<br>
+                بهاد اليوم ما بتحتاج لشيء الا لتذكير انو هاد الحزن رح ينتهي وانو متله متل كل الأحزان الي قبله رح يصير ذكرى<br>
+                يمكن عنجد الموضوع بوجع ويمكن عنجد لا يحتمل كمان<br>
+                بس دائما في بكرا وفي يوم جديد...لو حياتنا كلها سعيدة ما في للسعادة طعم ...لو كل يوم يوم جميل ...الجمال بفقد معناه<br>
+                بتمنى بحياتي كلها ما اشوفك حزينة على اي شي وبتمنى حتى انو أهديك نصيبي من السعادة في الحياة لأنك غالية على قلبي ومصدر سعادة الي<br>
+                بس بدي تتذكري انو هاد الحزن هو طعم السعادة الي رح تحسيها بحياتك وانو عيونك الحلوين ما لازم يحزنوا شو ما كان السبب</p>
+                
+                <div class="single-image">
+                    <img src="https://i.ibb.co/XZWN2hq3/8ee7c85317cefc0882aff15c6ca3a575.jpg" alt="ورد لصبصب">
+                    <div class="image-caption">حضن لصبصب </div>
+                </div>
+                
+                <div class="signature">بتمنى أهديك سعادتي للابد ♡♡<br>بحبك بحزنك قبل سعادتك وبدي اكون معك فيه ♡</div>
+            </div>
+            <button class="back-btn">
+                <i class="ri-arrow-left-line" style="margin-left: 12px;"></i> العودة
+            </button>
+        </section>
+        
+        <!-- صفحة الشعور الثالث -->
+        <section id="alone-detail" class="emotion-detail-screen">
+            <div class="emotion-header">
+                <h2 class="emotion-header-title">لو حاسة اليوم انك وحيدة</h2>
+            </div>
+            <div class="emotion-content">
+                <p>صبصب لو اليوم بتحسي حالك وحيدة وما حدا معك خلال ايامك ولا حدا قادرة تشاركيه مشاعرك وافكارك<br>
+                بدي احكيلك انو بتمنى اكون موجودة معك بكل لحظة<br>
+                وانو ازدحام ايامي فيكِ هو احلى اشي بأيامي وانو يا ريت المسافات مش موجودة عشان اكون معك بكل لحظة تحتاجي فيها شخص تحكي معه أو تشاركي اي شي<br>
+                يمكن اليوم بهاي اللحظة ما معك حد<br>
+                بس انا وغيري بنتمنى أيامنا تكون معبية بوجودك وبتمنى تعرفي دايما انك مش وحيدة ابدا<br>
+                الوحيد هو انسان ما حد بستناه ...وانا على أقل تقدير حدا بستنى كل فرصة لقاء تجمعه فيكِ<br>
+                بتمنى كلامي ومشاعري توصلك متل ما هي وكأني معك اليوم<br>
+                وبتمنى ما تحسي بالوحدة بحياتك كلها وتكوني دايما محاطة بكل حد بحبك وبتحبيه ♡♡</p>
+                
+                <div class="single-image">
+                    <img src="https://i.ibb.co/vv6VnVYX/c6a23a6fe6cf2c82f3e38f67fb2f102d.jpg" alt="هدية ورد">
+                    <div class="image-caption">هاد الورد هدية لصبصب من مسموس</div>
+                </div>
+                
+                <div class="signature">بحبك من مكان بعيد عنك كتير ...انتِ مش وحيدة</div>
+            </div>
+            <button class="back-btn">
+                <i class="ri-arrow-left-line" style="margin-left: 12px;"></i> العودة
+            </button>
+        </section>
+        
+        <!-- صفحة الشعور الرابع -->
+        <section id="not-enough-detail" class="emotion-detail-screen">
+            <div class="emotion-header">
+                <h2 class="emotion-header-title">لو حاسة انك مش كافية</h2>
+            </div>
+            <div class="emotion-content">
+                <p>لو حاسة حالك اليوم مش كفاية ، أو حاسة انو دايما مطلوب منك تكوني احسن وتثبتي نفسك<br>
+                بدي احكيلك انك اكتر من كافية<br>
+                الشعور هاد نابع عن مسؤولية عندك مش عن نقص حقيقي ...المسؤولية بإنك دايما لازم تكوني افضل ولازم توصلي للمثالية عشان الناس تشوفك وتحس بوجودك<br>
+                هاد الشعور الي نفسي اكره كل حد كان السبب فيه هو شعور مش حقيقي ...انتي مثالية بالطريقة الي انتي فيها وبعيون الناس الي بتحبك والي بدهم تكوني معهم انتي بدون جهد منك<br>
+                بس يقدروا يحكوا معك ويسمعوا صوتك كل يوم<br>
+                بقدر اشوف كيف انتي حد بحاول يخفف عن أهله وعن الناس الي بحبها على حساب نفسه<br>
+                ولكن هاد الشي بثبت لوحده انك انسان كافي جدا وبحاول يخفف عن احبابه وما يكون عبء<br>
+                كونك صبا متل ما انتي هو نعمة بحياة كل حد بتعامل معك خلال يومه<br>
+                ليش؟<br>
+                لأنك حقيقية ...ولأنك كل مرة بتيجي على حالك وبتتعاملي مع أحزانك لوحدك عشان ما تزعلي الي بتحبيهم بزعلك<br>
+                بس بدي تعرفي انو سعادتي بمشاركتك اي شي معي هي سعادة حقيقية ومش مجاملات<br>
+                وانو بكون اسعد لو شاركتيني أحزانك وبحس انو انا شخص موثوق بالنسبة إلك وشخص ناجح كصديق الك<br>
+                بحب اواسيكِ واسمعك من هون لآخر يوم بعمري<br>
+                لانو بآمن بكل شي فيكِ ...بمشاعرك...ب مين انتي وشو رأيك بالحياة وكيف تعاملتي و ليش وبحزنك قبل سعادتك انا بآمن فيكِ...وبتمنى دايما تشاركيني لو زاوية من أحزانك لأنها عمرها ما كانت ولا رح تكون عبء علي ...بالعكس هي فرصة بتشرف فيها انو اكون من الناس الي بخلوا حياتك الطف<br>
+                عمري ما بشوفك غير حد نفسي يكون بحياتي للابد وحدا بحب دايما يشوف بريقه بعيوني<br>
+                ويشوف كيف تأثيره على حياتي وكيف وجوده بحد ذاته بغير يومي بدون ما يعمل اي شي<br>
+                الي نفسي تعرفيه انك كافية جدا لدرجة بدي اوزعك على حياتي كلها لأنو وجودك اليوم...الشهر هاد..السنة هاي مش كافي بالنسبة الي وبدي تكوني للابد متل ما انتي بدون اي مجهود منك ♡♡</p>
+                
+                <div class="single-image">
+                    <img src="https://i.ibb.co/BHnTNspF/c7a4ab21ec1bec0f5a1e8e0d9afe2c6a.jpg" alt="ورد لأنها اكتر من كافية">
+                    <div class="image-caption">ورد اهداء لصبصب لأنها اكتر من كافية ♡</div>
+                </div>
+                
+                <div class="signature">بحبك متل ما انتي بالزبط ♡</div>
+            </div>
+            <button class="back-btn">
+                <i class="ri-arrow-left-line" style="margin-left: 12px;"></i> العودة
+            </button>
+        </section>
+        
+        <!-- صفحة موجز عن صبصب (صفحة كاملة) -->
+        <div class="about-fullscreen" id="about-fullscreen">
+            <button class="about-close" id="about-close">
+                <i class="ri-close-line"></i>
+            </button>
+            
+            <div class="about-content">
+                <img src="https://i.ibb.co/MkbfMNQF/image.jpg" alt="صورة صبصب" class="about-image">
+                <h2 class="about-title">صبصب</h2>
+                <p class="about-subtitle">التفاصيل الشخصية</p>
+                
+                <div class="about-details">
+                    <div class="detail-section">
+                        <h3><i class="ri-user-line detail-icon"></i> المعلومات الشخصية</h3>
+                        <ul>
+                            <li><i class="ri-user-3-line detail-icon"></i> <strong>الاسم:</strong> صبا محمد احمد سلامة</li>
+                            <li><i class="ri-cake-2-line detail-icon"></i> <strong>تاريخ الميلاد:</strong> 23/3/2006</li>
+                            <li><i class="ri-map-pin-line detail-icon"></i> <strong>العنوان:</strong> شارع الحلوين</li>
+                            <li><i class="ri-user-smile-line detail-icon"></i> <strong>الكناية:</strong> صبصب</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3><i class="ri-heart-3-line detail-icon"></i> أشياء بتحبها صبصب</h3>
+                        <ul>
+                            <li><i class="ri-home-heart-line detail-icon"></i> عائلتها</li>
+                            <li><i class="ri-diamond-line detail-icon"></i> ماسة</li>
+                            <li><i class="ri-cat-line detail-icon"></i> سيمبا (القطط بشكل عام)</li>
+                            <li><i class="ri-moon-line detail-icon"></i> الليل</li>
+                            <li><i class="ri-globe-line detail-icon"></i> ايطاليا</li>
+                            <li><i class="ri-restaurant-line detail-icon"></i> الملوخية 💔</li>
+                            <li><i class="ri-bowl-line detail-icon"></i> المعكرونة + الرز + البطاطا نية</li>
+                            <li><i class="ri-cake-line detail-icon"></i> كيكة فانيلا وفراولة</li>
+                            <li><i class="ri-sailboat-line detail-icon"></i> القعدة على البحر</li>
+                            <li><i class="ri-building-line detail-icon"></i> نيويورك</li>
+                            <li><i class="ri-stethoscope-line detail-icon"></i> تخصص السمع والنطق (السمع)</li>
+                            <li><i class="ri-bear-smile-line detail-icon"></i> قطبي</li>
+                            <li><i class="ri-map-pin-line detail-icon"></i> الطفايلة</li>
+                            <li><i class="ri-drinks-line detail-icon"></i> حليب الموز</li>
+                            <li><i class="ri-palette-line detail-icon"></i> الالوان الحيادية</li>
+                            <li><i class="ri-restaurant-line detail-icon"></i> المقدوس</li>
+                            <li><i class="ri-user-heart-line detail-icon"></i> صاحباتها</li>
+                            <li><i class="ri-book-line detail-icon"></i> الكتب والقراءة</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3><i class="ri-dislike-line detail-icon"></i> شغلات ما بتحبهم صبصب</h3>
+                        <ul>
+                            <li><i class="ri-restaurant-line detail-icon"></i> اللحوم بكل أنواعها 💔</li>
+                            <li><i class="ri-bowl-line detail-icon"></i> الكريمة والمعكرونة</li>
+                            <li><i class="ri-sun-line detail-icon"></i> الصبح</li>
+                            <li><i class="ri-user-unfollow-line detail-icon"></i> الفسيو</li>
+                            <li><i class="ri-user-forbid-line detail-icon"></i> المنافقين</li>
+                            <li><i class="ri-emotion-line detail-icon"></i> الكركية ههههه</li>
+                            <li><i class="ri-cup-line detail-icon"></i> نكهة الشوكلاتة</li>
+                            <li><i class="ri-user-line detail-icon"></i> البشر</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- التذييل -->
+        <footer class="footer">
+            <div class="gift-note">
+                اهداء من مسموس إلى صبصب لأنها اغلى حد على قلب مسموس واحلى حد بالدنيا ♡<br>
+                بتمنالك ايام حلوة متلك للابد ♡
+            </div>
+            
+            <div class="footer-message">
+                لو كنتِ بحاجة شخص تحكيله عن يومك، أنا موجودة دوماً لأجلك 
+                <div class="instagram-link-container">
+                    <span>احكي معي ترا سكوتك مزعج 💔:</span>
+                    <a href="https://www.instagram.com/masa.saleh.m?igsh=MnNsOWZpemE3djJ0" target="_blank" class="instagram-link">
+                        <i class="ri-heart-fill heart-icon"></i>
+                        <span>masa.saleh.m</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // كلمة المرور الصحيحة
+        const CORRECT_PASSWORD = "صبصب قلبي";
+        
+        // العناصر الرئيسية
+        const loginScreen = document.getElementById('login-screen');
+        const loadingScreen = document.getElementById('loading-screen');
+        const mainContent = document.getElementById('main-content');
+        const questionScreen = document.getElementById('question-screen');
+        const emotionsScreen = document.getElementById('emotions-screen');
+        const passwordInput = document.getElementById('password');
+        const submitPasswordBtn = document.getElementById('submit-password');
+        const errorMessage = document.getElementById('error-message');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const emotionCards = document.querySelectorAll('.emotion-card');
+        const emotionDetailScreens = document.querySelectorAll('.emotion-detail-screen');
+        const backButtons = document.querySelectorAll('.back-btn');
+        const aboutBtn = document.getElementById('about-btn');
+        const aboutFullscreen = document.getElementById('about-fullscreen');
+        const aboutClose = document.getElementById('about-close');
+        const settingsBtn = document.getElementById('settings-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeOptions = document.querySelectorAll('.theme-option');
+        
+        // متغيرات لحركة زر "لا"
+        let noBtnClickCount = 0;
+        let isNoBtnMoving = false;
+        let noBtnOriginalPosition = null;
+        
+        // التحقق من كلمة المرور
+        submitPasswordBtn.addEventListener('click', function() {
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // إخفاء شاشة الدخول
+                loginScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    // إظهار شاشة التحميل
+                    loadingScreen.style.display = 'flex';
+                    
+                    // محاكاة التحميل
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                            // إظهار المحتوى الرئيسي
+                            mainContent.style.display = 'block';
+                            questionScreen.style.display = 'block';
+                            
+                            // حفظ الموقع الأصلي لزر "لا"
+                            saveNoBtnOriginalPosition();
+                        }, 500);
+                    }, 2500);
+                }, 700);
+            } else {
+                // عرض رسالة الخطأ
+                errorMessage.style.display = 'block';
+                passwordInput.style.borderColor = '#FF5252';
+                
+                // اهتزاز حقل الإدخال
+                passwordInput.style.animation = 'none';
+                setTimeout(() => {
+                    passwordInput.style.animation = 'shake 0.5s';
+                }, 10);
+                
+                // إعادة تعيين الرسالة بعد 3 ثواني
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                    passwordInput.style.borderColor = 'var(--primary-yellow)';
+                }, 3000);
+            }
+        });
+        
+        // تأثير الاهتزاز
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+                20%, 40%, 60%, 80% { transform: translateX(8px); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        
+        // حفظ الموقع الأصلي لزر "لا"
+        function saveNoBtnOriginalPosition() {
+            const container = document.querySelector('.options-container');
+            const btnRect = noBtn.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            
+            // حساب الموقع النسبي داخل الحاوية
+            const x = btnRect.left - containerRect.left;
+            const y = btnRect.top - containerRect.top;
+            
+            noBtnOriginalPosition = { x, y };
+        }
+        
+        // إعادة زر "لا" إلى موقعه الأصلي
+        function resetNoBtnPosition() {
+            noBtn.style.position = 'relative';
+            noBtn.style.left = '0';
+            noBtn.style.top = '0';
+            noBtn.style.transform = 'translate(0, 0)';
+            noBtn.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        }
+        
+        // حساب موقع آمن للزر "لا" (بعيد عن زر "نعم")
+        function getSafePosition() {
+            const container = document.querySelector('.options-container');
+            const yesBtnRect = yesBtn.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // تجنب منطقة زر "نعم"
+            const yesBtnArea = {
+                left: yesBtnRect.left - containerRect.left - 20,
+                right: yesBtnRect.right - containerRect.left + 20,
+                top: yesBtnRect.top - containerRect.top - 20,
+                bottom: yesBtnRect.bottom - containerRect.top + 20
+            };
+            
+            // مناطق آمنة في الحاوية (بعيدة عن زر "نعم")
+            const safePositions = [];
+            
+            // المناطق الأربع في الحاوية
+            // منطقة أعلى الحاوية
+            if (yesBtnArea.top > btnHeight + 20) {
+                safePositions.push({
+                    x: Math.random() * (containerRect.width - btnWidth),
+                    y: 0
+                });
+            }
+            
+            // منطقة أسفل الحاوية
+            if (containerRect.height - yesBtnArea.bottom > btnHeight + 20) {
+                safePositions.push({
+                    x: Math.random() * (containerRect.width - btnWidth),
+                    y: containerRect.height - btnHeight
+                });
+            }
+            
+            // منطقة يسار الحاوية
+            if (yesBtnArea.left > btnWidth + 20) {
+                safePositions.push({
+                    x: 0,
+                    y: Math.random() * (containerRect.height - btnHeight)
+                });
+            }
+            
+            // منطقة يمين الحاوية
+            if (containerRect.width - yesBtnArea.right > btnWidth + 20) {
+                safePositions.push({
+                    x: containerRect.width - btnWidth,
+                    y: Math.random() * (containerRect.height - btnHeight)
+                });
+            }
+            
+            // مناطق الزوايا
+            // الزاوية اليسرى العليا
+            if (yesBtnArea.left > btnWidth + 20 && yesBtnArea.top > btnHeight + 20) {
+                safePositions.push({ x: 0, y: 0 });
+            }
+            
+            // الزاوية اليمنى العليا
+            if (containerRect.width - yesBtnArea.right > btnWidth + 20 && yesBtnArea.top > btnHeight + 20) {
+                safePositions.push({ x: containerRect.width - btnWidth, y: 0 });
+            }
+            
+            // الزاوية اليسرى السفلى
+            if (yesBtnArea.left > btnWidth + 20 && containerRect.height - yesBtnArea.bottom > btnHeight + 20) {
+                safePositions.push({ x: 0, y: containerRect.height - btnHeight });
+            }
+            
+            // الزاوية اليمنى السفلى
+            if (containerRect.width - yesBtnArea.right > btnWidth + 20 && containerRect.height - yesBtnArea.bottom > btnHeight + 20) {
+                safePositions.push({ x: containerRect.width - btnWidth, y: containerRect.height - btnHeight });
+            }
+            
+            // إذا لم توجد مناطق آمنة، استخدم مواقع عشوائية بعيدة عن زر "نعم"
+            if (safePositions.length === 0) {
+                // حاول إيجاد موقع بعيد عن زر "نعم"
+                for (let i = 0; i < 10; i++) {
+                    const randomX = Math.random() * (containerRect.width - btnWidth);
+                    const randomY = Math.random() * (containerRect.height - btnHeight);
+                    
+                    // تحقق إذا كان الموقع بعيدًا عن زر "نعم"
+                    if (randomX < yesBtnArea.left - btnWidth || 
+                        randomX > yesBtnArea.right ||
+                        randomY < yesBtnArea.top - btnHeight ||
+                        randomY > yesBtnArea.bottom) {
+                        safePositions.push({ x: randomX, y: randomY });
+                        break;
+                    }
+                }
+            }
+            
+            // إذا لم نجد موقعًا آمنًا، استخدم موقع عشوائي
+            if (safePositions.length === 0) {
+                return {
+                    x: Math.random() * (containerRect.width - btnWidth),
+                    y: Math.random() * (containerRect.height - btnHeight)
+                };
+            }
+            
+            // اختيار موقع عشوائي من القائمة
+            return safePositions[Math.floor(Math.random() * safePositions.length)];
+        }
+        
+        // السماح بالضغط على Enter لإدخال كلمة المرور
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitPasswordBtn.click();
+            }
+        });
+        
+        // زر "نعم" في سؤال السعادة
+        yesBtn.addEventListener('click', function() {
+            // إخفاء شاشة السؤال وإظهار شاشة المشاعر
+            questionScreen.style.display = 'none';
+            emotionsScreen.style.display = 'block';
+            
+            // إعادة زر "لا" إلى مكانه
+            resetNoBtnPosition();
+            noBtnClickCount = 0;
+            
+            // التمرير إلى أعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // زر "لا" المحسّن (يهرب إلى مناطق آمنة بعيدًا عن زر "نعم")
+        function escapeNoBtn() {
+            if (isNoBtnMoving) return;
+            
+            isNoBtnMoving = true;
+            noBtnClickCount++;
+            
+            // تحديد سرعة الحركة
+            const speed = 0.35;
+            
+            // الحصول على موقع آمن بعيدًا عن زر "نعم"
+            const safePosition = getSafePosition();
+            
+            // تطبيق الحركة
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${safePosition.x}px`;
+            noBtn.style.top = `${safePosition.y}px`;
+            noBtn.style.transition = `all ${speed}s cubic-bezier(0.175, 0.885, 0.32, 1.275)`;
+            noBtn.style.zIndex = '15';
+            
+            // تغيير النص بعد عدة محاولات
+            if (noBtnClickCount >= 2) {
+                const messages = ["لا يمكنك!", "أنا هنا!", "حاولي مرة أخرى!", "بعيد عنك!"];
+                noBtn.innerHTML = `<i class="ri-close-line"></i> ${messages[Math.floor(Math.random() * messages.length)]}`;
+            }
+            
+            // إعادة تمكين النقر بعد الحركة
+            setTimeout(() => {
+                isNoBtnMoving = false;
+            }, speed * 1000);
+        }
+        
+        // تفاعلات زر "لا"
+        noBtn.addEventListener('click', escapeNoBtn);
+        
+        // عندما يقترب الماوس من الزر
+        noBtn.addEventListener('mouseenter', function() {
+            if (isNoBtnMoving) return;
+            
+            // احتمالية الهروب عند الاقتراب (50%)
+            if (Math.random() > 0.5) {
+                escapeNoBtn();
+            }
+        });
+        
+        // التعامل مع نقر بطاقات المشاعر
+        emotionCards.forEach(card => {
+            card.addEventListener('click', function() {
+                // تجاهل بطاقة "موجز عن صبصب" لأن لها معالج خاص
+                if (this.id === 'about-btn') return;
+                
+                const emotion = this.getAttribute('data-emotion');
+                
+                // إخفاء شاشة المشاعر
+                emotionsScreen.style.display = 'none';
+                
+                // إظهار شاشة التفاصيل للمشاعر المحدد
+                const detailScreen = document.getElementById(`${emotion}-detail`);
+                detailScreen.style.display = 'block';
+                
+                // التمرير إلى أعلى الصفحة
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // التعامل مع أزرار العودة
+        backButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // إخفاء جميع شاشات التفاصيل
+                emotionDetailScreens.forEach(screen => {
+                    screen.style.display = 'none';
+                });
+                
+                // إعادة إظهار شاشة المشاعر
+                emotionsScreen.style.display = 'block';
+                
+                // إعادة زر "لا" إلى مكانه
+                resetNoBtnPosition();
+                noBtnClickCount = 0;
+                
+                // التمرير إلى أعلى الصفحة
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // فتح صفحة موجز عن صبصب
+        aboutBtn.addEventListener('click', function() {
+            aboutFullscreen.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // إغلاق صفحة موجز عن صبصب
+        aboutClose.addEventListener('click', function() {
+            aboutFullscreen.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // إغلاق الصفحة عند النقر خارج المحتوى
+        aboutFullscreen.addEventListener('click', function(e) {
+            if (e.target === aboutFullscreen) {
+                aboutFullscreen.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // إظهار/إخفاء خيارات الثيم
+        settingsBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            themeToggle.classList.toggle('show');
+        });
+        
+        // إغلاق خيارات الثيم عند النقر خارجها
+        document.addEventListener('click', function(e) {
+            if (!settingsBtn.contains(e.target) && !themeToggle.contains(e.target)) {
+                themeToggle.classList.remove('show');
+            }
+        });
+        
+        // تغيير الثيم
+        themeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const theme = this.getAttribute('data-theme');
+                
+                // تحديث النشاط
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // تطبيق الثيم
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    localStorage.setItem('theme', 'light');
+                }
+                
+                // إغلاق قائمة الثيم
+                setTimeout(() => {
+                    themeToggle.classList.remove('show');
+                }, 300);
+            });
+        });
+        
+        // تهيئة الموقع عند التحميل
+        window.addEventListener('DOMContentLoaded', function() {
+            // استعادة الثيم المحفوظ
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeOptions[1].classList.add('active');
+                themeOptions[0].classList.remove('active');
+            }
+        });
+        
+        // عند تغيير حجم النافذة، إعادة حساب موضع زر "لا"
+        window.addEventListener('resize', function() {
+            saveNoBtnOriginalPosition();
+        });
+    </script>
+</body>
+</html>
